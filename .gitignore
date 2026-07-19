@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.env
+*.pem
+*.p12
+Cert/
+public/uploads/
+.DS_Store
+*.log

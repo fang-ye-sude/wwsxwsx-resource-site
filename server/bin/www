@@ -1,0 +1,55 @@
+#!/usr/bin/env node
+
+const http = require('http');
+const app = require('../app');
+const { config } = require('../src/config');
+
+const port = normalizePort(process.env.PORT || config.port || '3000');
+app.set('port', port);
+
+const server = http.createServer(app);
+
+server.listen(port);
+server.on('error', onError);
+server.on('listening', onListening);
+
+function normalizePort(value) {
+  const parsed = parseInt(value, 10);
+
+  if (Number.isNaN(parsed)) {
+    return value;
+  }
+
+  if (parsed >= 0) {
+    return parsed;
+  }
+
+  return false;
+}
+
+function onError(error) {
+  if (error.syscall !== 'listen') {
+    throw error;
+  }
+
+  const bind = typeof port === 'string' ? `Pipe ${port}` : `Port ${port}`;
+
+  switch (error.code) {
+    case 'EACCES':
+      console.error(`${bind} requires elevated privileges`);
+      process.exit(1);
+      break;
+    case 'EADDRINUSE':
+      console.error(`${bind} is already in use`);
+      process.exit(1);
+      break;
+    default:
+      throw error;
+  }
+}
+
+function onListening() {
+  const address = server.address();
+  const bind = typeof address === 'string' ? `pipe ${address}` : `port ${address.port}`;
+  console.log(`Server listening on ${bind}`);
+}
